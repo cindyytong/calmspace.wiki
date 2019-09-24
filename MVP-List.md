@@ -30,7 +30,8 @@ Complete by:(10/7/2019 2 days)
 * User can view bios of therapists on the match page
 * User can select from these therapist to initiate a chat 
 
-**6. User can chat with a therapist in a private chatroom **(10/9/2019 2 days)
+**6. User can chat with a therapist in a private chatroom **
+Complete by: (10/9/2019 2 days)
 * User can send messages to their selected therapist in chatroom
 * User can receive messages from their therapists in chatroom
 
