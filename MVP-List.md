@@ -1,7 +1,7 @@
 # MVP List
 Halcyon, a Talkspace clone, is a mental health and wellness application that removes the barriers of traditional therapy and connects patients with therapists. Patients receive a curated list of therapists they can choose from based on their preferences and patients engage with therapists through a private chat room. 
 
-**1. Hosting on Heroku **
+**1.Hosting on Heroku**
 Complete by: 10/1/2019 (.5 day) 
 
 **2. Patient new account creation**
