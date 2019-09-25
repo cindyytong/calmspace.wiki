@@ -26,7 +26,10 @@ Complete by 10/5/2019 (1 day)
 
 **5. Patient is matched with therapists based on their preferences** 
 Complete by:(10/7/2019 2 days)
-* User receives list of three therapist matches 
+* User receives list of three therapist matches based on answers to:
+1. state 
+2. gender
+3. specialties 
 * User can view bios of therapists on the match page
 * User can select from these therapist to initiate a chat 
 
