@@ -45,7 +45,7 @@ Index therapists on:
 * password_digest
 * session_token 
 
-### chat_room 
+### chat_rooms 
 | column name  | data type | details  | 
 |--------------|-----------|----------|
 | id           | integer   | not null | 
