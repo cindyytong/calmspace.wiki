@@ -1,26 +1,42 @@
 ### patient
 | column name     | data type | details                                    |   |   |
 |-----------------|-----------|--------------------------------------------|---|---|
-| id              | integer   | not null, primary key                      |   |   |
+| id              | intege
+***
+r   | not null, primary key                      |   |   |
 | email           | string    | not null, indexed, unique                  |   |   |
 | password_digest | string    | not null, indexed, unique                  |   |   |
 | nickname        | string    | not null, minimum 6 chars, unique, indexed |   |   |
 | session_token   | string    | not null, indexed, unique                  |   |   |
 | created_at      | datetime  | not null                                   |   |   |
 | updated_at      | datetime  | not null                                   |   |   |
+index patients on:
+* email
+* nickname
+* session_token
+* password_digest 
+
 ### therapist
 | column name     | data type | details                                                            |   |   |
 |-----------------|-----------|--------------------------------------------------------------------|---|---|
 | id              | integer   | not null, primary key                                              |   |   |
 | email           | string    | not null, indexed, unique                                          |   |   |
 | password_digest | string    | not null, indexed, unique                                          |   |   |
-| first name      | string    | not null, minimum length 2                                         |   |   |
-| last name       | string    | not null, minimum length 2, unique combo of first name & last name |   |   |
-| phone number    | integer   | not null, exact length of 10, indexed, unique                      |   |   |
+| first_name      | string    | not null, minimum length 2                                         |   |   |
+| last_name       | string    | not null, minimum length 2, unique combo of first name & last name |   |   |
+| phone_number    | integer   | not null, exact length of 10, indexed, unique                      |   |   |
 | licensed_state  | string    | not null, minimum of 1 selection                                   |   |   |
 | session_token   | string    | not null, indexed, unique                                          |   |   |
 | created_at      | datetime  | not null                                                           |   |   |
 | updated_at      | datetime  | not null                                                           | 
+
+Index therapists on:
+* combo of first name & last name
+* phone number
+* email
+* password_digest
+* session_token 
+
 ### message
 | column name  | data type | details                         |   |   |
 |--------------|-----------|---------------------------------|---|---|
@@ -40,5 +56,25 @@
 ### therapist patients 
 
 ### patient therapists
+
+### chats 
+| column name | data type | details  |   |   |
+|-------------|-----------|----------|---|---|
+| id          | integer   | not null |   |   |
+| created_at  | date time | not null |   |   |
+| updated_at  | date time | not null |   |   |
+|             |           |          |   |   |
+### chat_members 
+| column name  | data type | details          |   |   |
+|--------------|-----------|------------------|---|---|
+| chat_id      | integer   | not null         |   |   |
+| patient_id   | integer   | not null, unique |   |   |
+| therapist_id | integer   | not null         |   |   |
+| created_at   | datetime  | not null         |   |   |
+| updated_at   | datetime  | not null         |   |   |
+
+Add index on:
+* patient => each patient can only be part of one chat
+* [patient, therpist] combo => patient and therapist should not be matched again 
 Open questions:
 * For messages, how do I determine who the sender/ receiver is? 
