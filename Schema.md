@@ -21,7 +21,7 @@ index patients on:
 * password_digest 
 
 ### therapists
-| column name     | data type | details                                                            |   |   |
+| column name     | data type | details                                                            |
 |-----------------|-----------|--------------------------------------------------------------------|
 | id              | integer   | not null, primary key                                              |
 | email           | string    | not null, indexed, unique                                          |
