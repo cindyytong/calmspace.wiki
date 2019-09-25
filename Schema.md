@@ -9,7 +9,9 @@
 | session_token   | string    | not null, indexed, unique                  |  
 | state           | string    | from specific list                         | 
 | specialties       | string    | from specific list                       |   
-| gender_pref     | string    | from specific list: [m, f, none            |  
+| gender_pref     | string    | from specific list: [m, f, none]            |    
+| therapist_matches* | array    | length 3        |   
+| current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
 
@@ -33,6 +35,9 @@ index patients on:
 | degree          | string    |                                                                    |
 | gender          | string    | not null, from specific list                                       |  
 | specialties     | string    | from specific list                                                 |  
+| patient_matches*     | array   | array of foreign keys, default []                                                | 
+| current_patients*     | array    | array of foreign keys that must exist in patient_matches, default []                                                |
+| chat_rooms*   | array    | array of foreign keys, default []                                          |    
 | session_token   | string    | not null, indexed, unique                                          |  
 | created_at      | datetime  | not null                                                           | 
 | updated_at      | datetime  | not null                                                           |  
@@ -121,6 +126,8 @@ Open Questions:
 * Do I need match percentage table or is there a better way to handle patient - user matches? 
 * Therapists have many chat rooms but patients can only belong to one, should I make this a bonus feature and just set up a 1:1 relationship for now?
 * How do I calculate therapist matches based on state, gender, specialties?  Give each different weighting a calculated percentage?
+* How do I represent therapist matches versus selected therapist for patient? 
+* How should I save ids, should I differentiate ids for therapists,patients, messages and chatrooms?
 
  
 
