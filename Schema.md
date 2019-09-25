@@ -6,6 +6,7 @@
 | password_digest | string    | not null, indexed, unique                  |   |   |
 | nickname        | string    | not null, minimum 6 chars, unique, indexed |   |   |
 | session_token   | string    | not null, indexed, unique                  |   |   |
+| state           | string    | not null, from specific list               |   |   |
 | created_at      | datetime  | not null                                   |   |   |
 | updated_at      | datetime  | not null                                   |   |   |
 
@@ -24,7 +25,7 @@ index patients on:
 | first_name      | string    | not null, minimum length 2                                         |   |   |
 | last_name       | string    | not null, minimum length 2, unique combo of first name & last name |   |   |
 | phone_number    | integer   | not null, exact length of 10, indexed, unique                      |   |   |
-| licensed_state  | string    | not null, minimum of 1 selection                                   |   |   |
+| licensed_states | string    | not null, minimum of 1 selection, from a specific list             |   |   |
 | session_token   | string    | not null, indexed, unique                                          |   |   |
 | created_at      | datetime  | not null                                                           |   |   |
 | updated_at      | datetime  | not null                                                           | 
