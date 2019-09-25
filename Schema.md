@@ -14,6 +14,7 @@
 | gender_pref     | string    | from specific list: [m, f, none]            |    
 | therapist_matches* | array    | length 3        |   
 | current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
+| chat_room* | integer    |          |
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
 
