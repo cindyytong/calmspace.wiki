@@ -5,8 +5,12 @@
 | email           | string    | not null, indexed, unique                  |   |   |
 | password_digest | string    | not null, indexed, unique                  |   |   |
 | nickname        | string    | not null, minimum 6 chars, unique, indexed |   |   |
+| over_age_13     | boolean   | not null                                   |   |   |
 | session_token   | string    | not null, indexed, unique                  |   |   |
-| state           | string    | not null, from specific list               |   |   |
+| state           | string    | from specific list                         |   |   |
+| specialties       | string    | from specific list                         |   |   |
+| confidence      | integer   | in range 0 to 10                           |   |   |
+| gender_pref     | string    | from specific list: [m, f, none            |   |   |
 | created_at      | datetime  | not null                                   |   |   |
 | updated_at      | datetime  | not null                                   |   |   |
 
@@ -28,7 +32,8 @@ index patients on:
 | licensed_states | string    | not null, minimum of 1 selection, from a specific list             |   |   |
 | bio             | text      | not null, minimum 20 characters                                    |   |   |
 | degree          | string    |                                                                    |   |   |
-| gender          | string    |                                                                    |   |   |
+| gender          | string    | not null, from specific list                                       |   |   |
+| specialties     | string    | from specific list                                                 |   |   |
 | session_token   | string    | not null, indexed, unique                                          |   |   |
 | created_at      | datetime  | not null                                                           |   |   |
 | updated_at      | datetime  | not null                                                           |   |   |
@@ -49,10 +54,6 @@ Index therapists on:
 | created_at   | datetime  | not null |   |   |
 | updated_at   | datetime  | not null |   |   |
 
-Question:
-* How do I make it private?
-* Therapists have many chat rooms but patients can only belong to one
- 
 ### messages
 | column name  | data type | details                         |   |   |
 |--------------|-----------|---------------------------------|---|---|
@@ -64,41 +65,59 @@ Question:
 | created_at   | datetime  | not null                        |   |   |
 | updated_at   | datetime  | not null                        |   |   |
 
-Question: Do I need to specify if the author is a patient or therapist? 
-
-### patient_preferences
-
-### therapist_specialties
+### states
 | column name  | data type | details  |   |   |
 |--------------|-----------|----------|---|---|
 | id           | integer   | not null |   |   |
-| therapist_id | integer   | not null, foreign key |   |   |
+| state        | string  | not null|   |   |
+| created_at   | datetime  | not null |   |   |
+| updated_at   | datetime  | not null |   |   |
+
+### state_joins
+| column name  | data type | details  |   |   |
+|--------------|-----------|----------|---|---|
+| id           | integer   | not null |   |   |
+| state_id     | integer  | not null|   |   |
+| patient_id     | integer  | not null|   |   |
+| therapist_id     | integer  | not null|   |   |
+| created_at   | datetime  | not null |   |   |
+| updated_at   | datetime  | not null |   |   |
+
+### specialties
+| column name  | data type | details  |   |   |
+|--------------|-----------|----------|---|---|
+| id           | integer   | not null |   |   |
+| specialties        | string  | not null|   |   |
+| created_at   | datetime  | not null |   |   |
+| updated_at   | datetime  | not null |   |   |
+
+### specialty_joins
+| column name  | data type | details  |   |   |
+|--------------|-----------|----------|---|---|
+| id           | integer   | not null |   |   |
+| specialty_id     | integer  | not null|   |   |
+| patient_id     | integer  | not null|   |   |
+| therapist_id     | integer  | not null|   |   |
 | created_at   | datetime  | not null |   |   |
 | updated_at   | datetime  | not null |   |   |
 
 index on: 
-* [doctor_id, specialty_id]
-* [specialty_id]
+* [specialty_id, patient_id, therapist_id]
 
-### specialties 
+### match_percentages
 | column name  | data type | details  |   |   |
 |--------------|-----------|----------|---|---|
 | id           | integer   | not null |   |   |
-| name         | string    | not null |   |   |
+| patient_id     | integer  | not null|   |   |
+| therapist_id     | integer  | not null|   |   |
+| percentage     | integer  | not null|   |   |
 | created_at   | datetime  | not null |   |   |
 | updated_at   | datetime  | not null |   |   |
 
-Index of: 
-* name
+Open Questions:
+* How do I make each chat room private? 
+* Therapists have many chat rooms but patients can only belong to one, should I make this a bonus feature and just set up a 1:1 relationship for now?
+* How do I calculate therapist matches based on state, gender, specialties?  Give each different weighting a calculated percentage?
 
-### patient to therapist matches
+ 
 
-### therapist patients 
-
-### patient therapists
-
-Add index on:
-* patient => each patient can only be part of one chat
-* [patient, therpist] combo => patient and therapist should not be matched again 
-Open questions:
-* For messages, how do I determine who the sender/ receiver is? 
