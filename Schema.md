@@ -1,4 +1,4 @@
-* represents associations
+(*) represents associations
 
 ### patients
 | column name     | data type | details                                    |  
