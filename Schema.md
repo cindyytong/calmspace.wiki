@@ -37,6 +37,24 @@ Index therapists on:
 * password_digest
 * session_token 
 
+
+### chats 
+| column name | data type | details  |   |   |
+|-------------|-----------|----------|---|---|
+| id          | integer   | not null |   |   |
+| created_at  | date time | not null |   |   |
+| updated_at  | date time | not null |   |   |
+|             |           |          |   |   |
+### chat_members 
+| column name  | data type | details          |   |   |
+|--------------|-----------|------------------|---|---|
+| chat_id      | integer   | not null         |   |   |
+| patient_id   | integer   | not null, unique |   |   |
+| therapist_id | integer   | not null         |   |   |
+| created_at   | datetime  | not null         |   |   |
+| updated_at   | datetime  | not null         |   |   |
+
+
 ### message
 | column name  | data type | details                         |   |   |
 |--------------|-----------|---------------------------------|---|---|
@@ -56,22 +74,6 @@ Index therapists on:
 ### therapist patients 
 
 ### patient therapists
-
-### chats 
-| column name | data type | details  |   |   |
-|-------------|-----------|----------|---|---|
-| id          | integer   | not null |   |   |
-| created_at  | date time | not null |   |   |
-| updated_at  | date time | not null |   |   |
-|             |           |          |   |   |
-### chat_members 
-| column name  | data type | details          |   |   |
-|--------------|-----------|------------------|---|---|
-| chat_id      | integer   | not null         |   |   |
-| patient_id   | integer   | not null, unique |   |   |
-| therapist_id | integer   | not null         |   |   |
-| created_at   | datetime  | not null         |   |   |
-| updated_at   | datetime  | not null         |   |   |
 
 Add index on:
 * patient => each patient can only be part of one chat
