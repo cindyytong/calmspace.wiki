@@ -1,9 +1,7 @@
 ### patient
 | column name     | data type | details                                    |   |   |
 |-----------------|-----------|--------------------------------------------|---|---|
-| id              | intege
-***
-r   | not null, primary key                      |   |   |
+| id              | integer   | not null, primary key                      |   |   |
 | email           | string    | not null, indexed, unique                  |   |   |
 | password_digest | string    | not null, indexed, unique                  |   |   |
 | nickname        | string    | not null, minimum 6 chars, unique, indexed |   |   |
