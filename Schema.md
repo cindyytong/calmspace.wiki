@@ -14,7 +14,6 @@
 | gender_pref     | string    | from specific list: [m, f, none]            |    
 | therapist_matches* | array    | length 3        |   
 | current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
-| chat_room* | integer    |          |
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
 
@@ -40,7 +39,6 @@ index patients on:
 | specialties     | string    | from specific list                                                 |  
 | patient_matches*     | array   | array of foreign keys, default []                                                | 
 | current_patients*     | array    | array of foreign keys that must exist in patient_matches, default []                                                |
-| chat_rooms*   | array    | array of foreign keys, default []                                          |    
 | session_token   | string    | not null, indexed, unique                                          |  
 | created_at      | datetime  | not null                                                           | 
 | updated_at      | datetime  | not null                                                           |  
