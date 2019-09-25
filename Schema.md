@@ -119,6 +119,7 @@ index on:
 
 Open Questions:
 * How do I make each chat room private? 
+* Do I need match percentage table or is there a better way to handle patient - user matches? 
 * Therapists have many chat rooms but patients can only belong to one, should I make this a bonus feature and just set up a 1:1 relationship for now?
 * How do I calculate therapist matches based on state, gender, specialties?  Give each different weighting a calculated percentage?
 
