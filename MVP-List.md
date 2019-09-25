@@ -27,9 +27,9 @@ Complete by 10/5/2019 (1 day)
 **5. Patient is matched with therapists based on their preferences** 
 Complete by:(10/7/2019 2 days)
 * User receives list of three therapist matches based on answers to:
-1. state 
-2. gender
-3. specialties 
+1. state (required match) 
+2. gender (required match) 
+3. specialties (% matching) 
 * User can view bios of therapists on the match page
 * User can select from these therapist to initiate a chat 
 
@@ -44,6 +44,10 @@ Complete by: (10/10/2019 0.5 day)
 ### Open Questions:
 1. Should I start by building the app out only for patients and seed it with defined therapists. If time permits add therapists as another user type? 
 2. How should questions be handled? 
+3. How do I make the matches between therapists and patients?
+a. query all therapists with state match, if greater than 3 results, move onto b
+b. query all therapists from a. with gender match, if greater than 3 results, move onto c
+c. query therapists from b. with specialties matching the patient's interests, rank based on top matches and limit results to 3
 
 ### Bonus Features
 1. Patients and Therapists can send voice messages in the chatroom
