@@ -9,7 +9,6 @@
 | session_token   | string    | not null, indexed, unique                  |  
 | state           | string    | from specific list                         | 
 | specialties       | string    | from specific list                       |   
-| confidence      | integer   | in range 0 to 10                           |  
 | gender_pref     | string    | from specific list: [m, f, none            |  
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
