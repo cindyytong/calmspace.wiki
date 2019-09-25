@@ -66,12 +66,12 @@ Index therapists on:
 | updated_at   | datetime  | not null                        | 
 
 ### states
-| column name  | data type | details  |   |   |
-|--------------|-----------|----------|---|---|
-| id           | integer   | not null |   |   |
-| state        | string  | not null, unique|   |   |
-| created_at   | datetime  | not null |   |   |
-| updated_at   | datetime  | not null |   |   |
+| column name  | data type | details  |
+|--------------|-----------|----------|
+| id           | integer   | not null |
+| state        | string  | not null, unique| 
+| created_at   | datetime  | not null | 
+| updated_at   | datetime  | not null | 
 
 index on:
 * state name
