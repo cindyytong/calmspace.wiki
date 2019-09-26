@@ -1,5 +1,4 @@
-```{
-entities: {
+``` { entities: {
     patients: {
       2000: {
         id: 2000,
@@ -130,4 +129,4 @@ entities: {
     session: {
         currentUserId: 0423,
   }
-}```
+} ```
