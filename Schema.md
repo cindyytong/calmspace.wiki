@@ -14,6 +14,7 @@
 | gender_pref     | string    | from specific list: [m, f, none]            |    
 | therapist_matches* | array    | length 3        |   
 | current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
+| chat_room              | integer   | foreign key                     | 
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
 
@@ -22,6 +23,14 @@ index patients on:
 * nickname
 * session_token
 * password_digest 
+
+associations:
+* has many therapist matches (3 matches)
+* belongs to current_therapist
+* has a chat_room 
+* has many sent_messages through a chat_room
+* has many received_messages through a chat_room
+
 
 ### therapists
 | column name     | data type | details                                                            |
@@ -39,6 +48,7 @@ index patients on:
 | specialties     | string    | from specific list                                                 |  
 | patient_matches*     | array   | array of foreign keys, default []                                                | 
 | current_patients*     | array    | array of foreign keys that must exist in patient_matches, default []                                                |
+| chat_rooms             | array   | array of foreign keys                    | 
 | session_token   | string    | not null, indexed, unique                                          |  
 | created_at      | datetime  | not null                                                           | 
 | updated_at      | datetime  | not null                                                           |  
@@ -50,12 +60,20 @@ Index therapists on:
 * password_digest
 * session_token 
 
+associations:
+* has many patient_matches
+* has many current patients 
+* has many chat_rooms (this number should match number of current patients)  
+* has many sent_messages through chat_rooms
+* has many received_messages through chat_rooms
+
 ### chat_rooms 
 | column name  | data type | details  | 
 |--------------|-----------|----------|
 | id           | integer   | not null | 
-| patient_id   | integer   | not null |
-| therapist_id | integer   | not null |  
+| patient_id   | integer   | not null, foreign key |
+| therapist_id | integer   | not null, foreign key |  
+| message_ids | array   | foreign keys | 
 | created_at   | datetime  | not null | 
 | updated_at   | datetime  | not null |
 
@@ -66,51 +84,43 @@ Index therapists on:
 | body         | string    | not null, minimum length 1      |
 | chat_room_id | integer   | not null, indexed, foreign key  | 
 | sender_id    | integer   | not null, indexed, foreign key  |
-| receiver_id  | integer   | not null, indexed, foreign key  | 
 | created_at   | datetime  | not null                        | 
 | updated_at   | datetime  | not null                        | 
+
+association: 
+* receiver_id through chat_room_id 
 
 ### states
 | column name  | data type | details  |
 |--------------|-----------|----------|
 | id           | integer   | not null |
 | state        | string  | not null, unique| 
+| resident_patients     | array  | foreign key, default []| 
+| licensed_therapists    | array  | foreign key, default []| 
 | created_at   | datetime  | not null | 
 | updated_at   | datetime  | not null | 
+
+associations:
+* has many resident_patients  
+* has many licensed_therapists
 
 index on:
 * state name
 
-### state_joins
-| column name  | data type | details  |
-|--------------|-----------|----------|
-| id           | integer   | not null | 
-| state_id     | integer  | not null| 
-| patient_id     | integer  | not null| 
-| therapist_id     | integer  | not null| 
-| created_at   | datetime  | not null |
-| updated_at   | datetime  | not null | 
 
 ### specialties
 | column name  | data type | details  |
 |--------------|-----------|----------|
 | id           | integer   | not null | 
-| specialties        | string  | not null| 
+| keyword        | string  | not null| 
+| patients       | array  | foreign key, default []| 
+| therapists       | array  | foreign key, default []| 
 | created_at   | datetime  | not null |  
 | updated_at   | datetime  | not null |   
 
-### specialty_joins
-| column name  | data type | details  |  
-|--------------|-----------|----------|
-| id           | integer   | not null | 
-| specialty_id     | integer  | not null| 
-| patient_id     | integer  | not null| 
-| therapist_id     | integer  | not null| 
-| created_at   | datetime  | not null | 
-| updated_at   | datetime  | not null | 
-
-index on: 
-* [specialty_id, patient_id, therapist_id]
+associations: 
+* has many patients 
+* has many therapists 
 
 ### match_percentages
 | column name  | data type | details  |  
@@ -123,12 +133,21 @@ index on:
 | updated_at   | datetime  | not null |
 
 Open Questions:
-* How do I make each chat room private? 
-* Do I need match percentage table or is there a better way to handle patient - user matches? 
-* Therapists have many chat rooms but patients can only belong to one, should I make this a bonus feature and just set up a 1:1 relationship for now?
-* How do I calculate therapist matches based on state, gender, specialties?  Give each different weighting a calculated percentage?
-* How do I represent therapist matches versus selected therapist for patient? 
-* How should I save ids, should I differentiate ids for therapists,patients, messages and chatrooms?
+* Therapist vs. patient
+- For MVP should I simplify and make the therapist dashboard same as user (i.e. they only have one chatroom at a time), their sign up flow will still be different.  
 
+* Matching:
+- should I simplify and only make available in NY (remove the state table) for MVP?
+- Do I need match % table? 
+- How do I calculate therapist matches based on state, gender, specialties?  Give each different weighting a calculated percentage?
+- How do I represent therapist matches versus selected therapist for patient? 
+
+* Chatrooms
+- How do I make each chat room private? Each patient and therapist will be assigned to one chatroom. 
+- Therapists have many chat rooms but patients can only belong to one, should I make this a bonus feature and just set up a 1:1 relationship for now?
+- Do I need to differentiate send/ received messages and should this be stored on user or in chat_room?
+
+* IDs
+- How should I save ids, should I differentiate ids for therapists, patients, messages and chatrooms?
+   
  
-
