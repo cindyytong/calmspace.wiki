@@ -1,4 +1,5 @@
-``` { entities: {
+```{
+  entities: {
     patients: {
       2000: {
         id: 2000,
@@ -61,7 +62,7 @@
         chat_rooms: [ 1, 3],
         sent_messages: [ 3008, 3009],
         received_messages: [ 3000, 3001, 3002, 3003 ]
-      },
+      }
     },
 
     chat_rooms: {
@@ -76,8 +77,9 @@
         patient_id: 2001 ,
         therapist_id: 0101,
         message_ids: [3008, 3009, 3000, 3001, 3002, 3003 ]
-      },
-    }
+      }
+    }, 
+
     messages: {
       3000: {
         id: 3001,
@@ -93,8 +95,8 @@
         sender_id: 0100,
         receiver_id: 2000,
       }
-
     },
+
     states: {
       1: {
         id: 1,
@@ -103,6 +105,7 @@
         licensed_therapists: [0100, 0101]
       }
     },
+    
     specialties: {
       1: {
         id: 1,
@@ -118,15 +121,17 @@
       }
     }
   },
+
   ui: {
         loading: false,
   },
+
     errors: {
         login: ['Incorrect username & password combination'],
-        signup: ['Password too short. Must be at least six characters', 'Username taken', 'An account already exists for this email', 'Halcyon is not currently available in your state'],
+        signup: ['Password too short. Must be at least six characters', 'Username taken', 'An account already exists for this email', 'Halcyon is not currently available in your state']
         message: ['message body cannot be blank'],
   },
     session: {
-        currentUserId: 0423,
+        currentUser: null
   }
-} ```
+}```
