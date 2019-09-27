@@ -6,20 +6,18 @@
         nickname: 'ilovenyc',
         over_age_13: true, 
         state: 'NY',
-        specialties: ['anxiety', 'depression', 'work related stress']
+        topics: [1, 2, 3]
         gender_pref: 'f',
         therapist_matches: [0100, 0101, 0102], 
         current_therapist: 0100, 
-        chat_room: 1,
-        sent_messages: [3000, 3001, 3002, 3003],
-        received_messages: [3008,3009]  
+        chat_room: 1
       },
       2001: {
         id: 2001,
         nickname: 'betterthoughts',
         over_age_13: true, 
         state: 'NY',
-        specialties: ['relationship help', 'post partem depression']
+        topics: [ 4, 5]
         gender_pref: 'n',
         therapist_matches: [
           0103,
@@ -27,8 +25,7 @@
           0105
         ], 
         current_therapist: 0103, 
-        chat_room: 2,
-        messages: [3004, 3005, 3006, 3007],
+        chat_room: 2
       }
     },
 
@@ -41,12 +38,11 @@
         bio: 'We believe in real, practical Transformative Psychotherapy focusing on more than just symptoms, helping each client live his/her happiest life through Positive Psychology. We use Mindfulness Techniques to help understand your thoughts and feelings and how these manifest in your body: yesterday, today and projecting into the future.',
         degree: 'LCAT',
         gender: 'f',
-        specialties: ['anxiety', 'depression', 'work related stress'],
+        img_url: '/profilepic.img',
+        topics: [1, 2, 3],
         patient_matches: [2000, 2003],
         current_patients: [2000],
         chat_rooms: [1],
-        sent_messages: [3008, 3009],
-        received_messages: [3000, 3001, 3002, 3003]
       },
       0101: {
         id: 0101, 
@@ -56,12 +52,11 @@
         bio: 'We believe in real, practical Transformative Psychotherapy focusing on more than just symptoms, helping each client live his/her happiest life through Positive Psychology. We use Mindfulness Techniques to help understand your thoughts and feelings and how these manifest in your body: yesterday, today and projecting into the future.',
         degree: 'LCAT',
         gender: 'f',
-        specialties: ['relationship help', 'post partem depression', 'anxiety']
+        img_url: '/profilepic2.img',
+        topics: [4,5,6]
         patient_matches: [ 2001, 2003],
         current_patients: [ 2001, 2003],
-        chat_rooms: [ 1, 3],
-        sent_messages: [ 3008, 3009],
-        received_messages: [ 3000, 3001, 3002, 3003 ]
+        chat_rooms: [1, 3],
       }
     },
 
@@ -70,13 +65,15 @@
         id: 1,
         patient_id: 2000 ,
         therapist_id: 0100,
-        message_ids: [3000, 3001, 3002, 3003, 3008, 3009 ]
+        message_ids: [3000, 3001, 3002, 3003, 3008, 3009 ],
+        note_id: 11
       },
       2: {
         id: 2,
         patient_id: 2001 ,
         therapist_id: 0101,
-        message_ids: [3008, 3009, 3000, 3001, 3002, 3003 ]
+        message_ids: [3008, 3009, 3000, 3001, 3002, 3003 ],
+        note_id: 10
       }
     }, 
 
@@ -86,39 +83,46 @@
         body: 'I've been feeling very anxious lately.',
         chat_room_id: 1,
         sender_id: 2000,
-        receiver_id: 0100,
+        receiver_id: 0100
       },
       3001: {
         id: 3002,
         body: 'Thanks for sharing. Can you tell me more about how you are feeling?',
         chat_room_id: 1,
         sender_id: 0100,
-        receiver_id: 2000,
+        receiver_id: 2000
       }
     },
 
-    states: {
-      1: {
-        id: 1,
-        state: 'NY',
-        resident_patients: [2000, 2001], 
-        licensed_therapists: [0100, 0101]
+    notes: {
+      10: {
+        id: 10,
+        body: 'Session went well it seems like she may be stressed out .....',
+        chat_room_id: 2,
+        therapist_id: 0101
+      },
+      11: {
+        id: 11,
+        body: 'Thanks for sharing. Can you tell me more about how you are feeling?',
+        chat_room_id: 1,
+        sender_id: 0100,
+        therapist_id: 0100
       }
     },
     
-    specialties: {
+    topics: {
       1: {
         id: 1,
         keyword: "anxiety",
-        patients: [2000]
-        therapists: [0100, 0101]
+        userable_id: 2000,
+        userable_type: 'patient',
       },
-      2: {
-        id: 2,
-        keyword: "depression",
-        patients: [2000]
-        therapists: [0100]
-      }
+      1: {
+        id: 1,
+        keyword: "anxiety",
+        userable_id: 0100,
+        userable_type: 'therapist',
+      },
     }
   },
 
@@ -128,7 +132,7 @@
 
     errors: {
         login: ['Incorrect username & password combination'],
-        signup: ['Password too short. Must be at least six characters', 'Username taken', 'An account already exists for this email', 'Halcyon is not currently available in your state']
+        signup: ['Password too short. Must be at least six characters', 'Username taken', 'An account already exists for this email']
         message: ['message body cannot be blank'],
   },
     session: {
