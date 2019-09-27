@@ -40,7 +40,6 @@ associations:
 | password_digest | string    | not null, indexed, unique                                          | 
 | first_name      | string    | not null, minimum length 2                                         | 
 | last_name       | string    | not null, minimum length 2, unique combo of first name & last name |
-| phone_number    | integer   | not null, exact length of 10, indexed, unique                      | 
 | bio             | text      | not null, minimum 20 characters                                    |  
 | degree          | string    |                                                                    |
 | gender          | string    | not null, from specific list                                       |  
