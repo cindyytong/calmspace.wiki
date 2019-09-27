@@ -73,9 +73,12 @@ associations:
 | patient_id   | integer   | not null, foreign key |
 | therapist_id | integer   | not null, foreign key |  
 | message_ids | array   | foreign keys | 
+| note_id | integer   | foreign keys | 
 | created_at   | datetime  | not null | 
 | updated_at   | datetime  | not null |
 
+* note_id belongs to a therapist
+ 
 ### messages
 | column name  | data type | details                         | 
 |--------------|-----------|---------------------------------|
