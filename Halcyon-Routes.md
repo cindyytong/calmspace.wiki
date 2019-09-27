@@ -1,10 +1,10 @@
 # Frontend Routes
 * `Root`
-* `App`
-* `NavBar`
-* `MainView`
-* `ChatWindow`
-* `ChatList`
+   * `App`
+      * `NavBar`
+   * `MainView`
+      * `ChatWindow`
+      * `ChatList`
 
 *** `Footer`
 
