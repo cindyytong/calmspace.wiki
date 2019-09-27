@@ -1,6 +1,6 @@
 # Frontend Routes
 * `Root`
-* * `App`
+** `App`
 *** `NavBar`
 *** `MainView`
 **** `ChatWindow`
