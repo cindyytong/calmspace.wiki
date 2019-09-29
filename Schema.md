@@ -108,22 +108,18 @@ associations:
 * has many patients 
 * has many therapists 
 
-### notes
+### reviews
 | column name  | data type | details  |  
 |--------------|-----------|----------|
 | id           | integer   | not null | 
 | therapist_id     | integer  | not null, foreign key|
-| chatroom_id     | integer  | not null, foreign key|  
+| patient_id     | integer  | not null, foreign key|  
+| score    | integer  | not null|
 | body     | text  | | 
 | created_at   | datetime  | not null |
 | updated_at   | datetime  | not null |
 
-* index on notebook_id
+* index on patient_id
 * index on therapist_id
 
-Open Questions:
-- Get tutorial on web hooks and evernote rich text editing 
-- Do I need table for matches?
-- How should I save ids, should I differentiate ids for therapists, patients, messages and chatrooms?
-   
  
