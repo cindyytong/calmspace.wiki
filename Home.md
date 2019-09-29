@@ -12,8 +12,6 @@ Open Questions:
 2. Do I need a table for matches?
 3. How should I save ids, should I differentiate ids for therapists, patients, messages, chatrooms, profiles, reviews?
 4. In Schema, for polymorphic association topic do I have multiple entries for same topic id?  
-
-For backend and front end routes 
 5. How do I manage what a therapist can view vs. patient? Should I have separate api endpoints?  /therapists/ vs. /members
 6. How do I organize list of chatrooms for a therapist who is tied to multiple chatrooms? 
 7. Talkspace is using modals for the therapist profiles and the reviews where the url is not changing, should I copy this? How will this impact front end endpoints? 
