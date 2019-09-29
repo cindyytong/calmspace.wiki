@@ -22,7 +22,12 @@ Complete by: (10/7/2019 8 days)
 * Patient can send messages to their selected therapist in a private chatroom
 * Therapist can access multiple chatrooms for their patients. 
 
-**5.Therapist can write notes on sessions (custom)**
+**5.
+Option 1: Patient can leave review for the therapist (existing feature, would not need to design UI) 
+Complete by: (10/9/2019 1 day) 
+* Patient can review their therapist 
+
+Option 2:  Therapist can write notes on sessions (custom, need to design UI)**
 Complete by: (10/9/2019 1 day)
 * Therapist can store notes in a file linked to each of their chatrooms
 * Notes have rich text editing enabled 
