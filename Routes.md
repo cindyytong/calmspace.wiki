@@ -10,8 +10,8 @@ The following routes, defined in `App`, will render in `MainView`:
    * `Splash` (logged out)
    * `ChatDashboard` (logged in) 
          * `ChatList` (for therapists only) 
-            - `ChatRoom`
-            - `TherapistProfile` 
+                  * `ChatRoom`
+                  * `TherapistProfile` 
             * `MessageWindow`
                 * `MessageItem`
                 * `MessageReply`
