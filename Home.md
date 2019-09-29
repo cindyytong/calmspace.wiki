@@ -15,4 +15,5 @@ Open Questions:
 5. How do I manage what a therapist can view vs. patient? Should I have separate api endpoints?  /therapists/ vs. /members
 6. How do I organize list of chatrooms for a therapist who is tied to multiple chatrooms? 
 7. Talkspace is using modals for the therapist profiles and the reviews where the url is not changing, should I copy this? How will this impact front end endpoints? 
-8. Can I have 2 wildcards in url i.e. see messages above  
+8. Can I have 2 wildcards in url i.e. see messages above 
+9. Should reviews be a polymorphic association since they belong to patients and therapists?  
