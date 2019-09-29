@@ -8,27 +8,30 @@
 The following routes, defined in `App`, will render in `MainView`: 
 * `/` 
    * `Splash` (logged out)
-   * `ChatDashboard` (logged in) 
-         * `ChatList` (for therapists only) 
-                  * `ChatRoom`
-                  * `TherapistProfile` 
-            * `MessageWindow`
-                * `MessageItem`
-                * `MessageReply`
+   * redirect to `/chatroom` when logged in as therapist or patient 
 
-* `/login`
+* `/login` (same login for therapist and patient) 
    * `LoginForm`
 
 * `/signup`
    * `SignupForm` 
+   
+* `/chatroom`
+   * `ChatDashboard` (logged in - redirects) 
+   * `ChatList` which has `ChatItem` (for therapists only) 
+   * `TherapistProfile` which has `ReviewForm` (for patient only)
+   * `MessageWindow` has `MessageItem` and `MessageInput`
 
-* `/preferences`
+* `/preferences` (patients only) 
      * `Question`
      * `Answer`
 
-* `/matches`
+* `/matches` (patients only) 
+     * `MatchList`
      * `TherapistProfile`
 
+* `/reviews` (therapists only) 
+     * `ReviewList` which has `ReviewItem`
 
 # API Endpoints
 
@@ -55,15 +58,14 @@ The following routes, defined in `App`, will render in `MainView`:
 * `GET /api/chatroom/:id/messages/:id` - load a specific message tied to a specific chatroom
 * `POST /api/messages` - create a new message
 
-### `Notes`
-* `GET /api/notes` - return all notes 
-* `GET /api/notes/:note_id` - get a note by id 
-* `GET /api/notes/:therapist_id - get notes for a therapist
-* `POST /api/notes` - create new note
-* `PATCH /api/notes/:note_id` - edit note 
-* `DELETE /api/notes/:note_id` - delete note
+### `Reviews`
+For therapists 
+* `GET /api/reviews` - return all reviews 
+* `GET /api/reviews/:review_id` - get a review by id 
+* `GET /api/reviews/:therapist_id - get reviews for a therapist
 
-Questions:
-1. How do I organize list of chatrooms for a therapist who is tied to multiple? 
-2. Can I have 2 wildcards in url i.e. see messages above  
-3. How should I nest notes - return by therapist or by chatroom? Same with messages 
+For patients 
+* `POST /api/reviews` - create new review 
+* `PATCH /api/reviews/:note_id` - edit review 
+* `DELETE /api/reviews/:note_id` - delete review 
+
