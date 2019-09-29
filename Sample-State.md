@@ -94,18 +94,21 @@
       }
     },
 
-    notes: {
+    reviews: {
       10: {
         id: 10,
-        body: 'Session went well it seems like she may be stressed out .....',
-        chat_room_id: 2,
+        score: 5,
+        title: 'Great therapist',
+        body: 'Session went well I really enjoyed the messaging aspect of Talkspace. My therapist was very responsive',
+        patient_id: 2000,
         therapist_id: 0101
       },
       11: {
         id: 11,
-        body: 'Thanks for sharing. Can you tell me more about how you are feeling?',
-        chat_room_id: 1,
-        sender_id: 0100,
+        score: 2,
+        title: 'Different thoughts'
+        body: 'Not sure we are a good fit for each other',
+        patient_id: 2001,
         therapist_id: 0100
       }
     },
