@@ -63,7 +63,3 @@ The following routes, defined in `App`, will render in `MainView`:
 * `PATCH /api/notes/:note_id` - edit note 
 * `DELETE /api/notes/:note_id` - delete note
 
-**Question: **
-1. Can we nest under 2 wildcards as shown above for messages
-2. How do I differentiate user vs therapist paths? 
-3. How do I nest notes which belong to a chatroom and only therapist can see 
