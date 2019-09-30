@@ -1,4 +1,4 @@
-(*) represents associations
+# Non joins tables
 
 ### ```users``` (patients) 
 | column name     | data type | details                                    |  
