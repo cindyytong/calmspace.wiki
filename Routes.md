@@ -8,9 +8,9 @@
 The following routes, defined in `App`, will render in `MainView`: 
 * `/` 
    * `Splash` (logged out)
-   * redirect to `/chatroom` when logged in as therapist or patient 
+   * redirect to `/chatroom` when logged in as therapist or user
 
-* `/login` (same login for therapist and patient) 
+* `/login` (same login for therapist and user) 
    * `LoginForm`
 
 * `/signup`
@@ -22,50 +22,48 @@ The following routes, defined in `App`, will render in `MainView`:
    * `TherapistProfile` which has `ReviewForm` (for patient only)
    * `MessageWindow` has `MessageItem` and `MessageInput`
 
-* `/preferences` (patients only) 
+* `/preferences` (users only) 
      * `Question`
      * `Answer`
 
-* `/matches` (patients only) 
+* `/matches` (users only) 
      * `MatchList`
      * `TherapistProfile`
 
-* `/reviews` (therapists only) 
-     * `ReviewList` which has `ReviewItem`
+* `/notes` (therapists only) All chatrooms are tied to a note even if the note is empty 
+     * `Note` 
 
 # API Endpoints
 
-## `Patients`
-* `GET /api/patients` - returns info for NavBar and MainView 
-* `POST /api/patients` - sends info to backend for new patient
-* `PATCH /api/patients/:patient_id` - update patient information 
+## `Users`
+* `GET /api/users` - returns info for NavBar and MainView 
+* `POST /api/users` - sends info to backend for new patient
+* `PATCH /api/users/:user_id` - update patient information 
 
-## `Therapists`
+## `Therapists` - not enabling new account creations for MVP
 * `GET /api/therapists` - returns info for NavBar, MainView and profile page
-* `POST /api/therapists` - sends info to backend for new patient
-* `PATCH /api/therapists/:therapist_id` - update patient information 
 
 ### `Session`
 * `POST /api/session` - log in
 * `DELETE /api/session` - log out
 
 ### `ChatRooms`
-* `GET /api/chatroom/:id` - load specific chatroom 
-* `POST /api/chatroom/:id` - create a new chatroom 
+* `GET /api/chatrooms/:id` - load specific chatroom 
+* `POST /api/chatrooms` - create a new chatroom 
 
 ### `Messages`
-* `GET /api/chatroom/:id/messages` - load messages tied to a specific chatroom
-* `GET /api/chatroom/:id/messages/:id` - load a specific message tied to a specific chatroom
-* `POST /api/messages` - create a new message
+* `GET /api/chatrooms/:id/messages` - load messages tied to a specific chatroom
+* `GET /api/chatrooms/:id/messages/:id` - load a specific message tied to a specific chatroom
+* `POST /api/chatrooms/:id/messages` - create a new message
 
-### `Reviews`
-For therapists 
-* `GET /api/reviews` - return all reviews 
-* `GET /api/reviews/:review_id` - get a review by id 
-* `GET /api/reviews/:therapist_id - get reviews for a therapist
+### `Notes`
+* `GET /api/therapists/:id/notes` - return all notes for specific therapist 
+* `GET /api/notes/:note_id` - get a note by note id 
+* `POST /api/notes` - create new note
+* `PATCH /api/notes/:note_id` - edit note 
+* `DELETE /api/notes/:note_id` - delete note
 
-For patients 
-* `POST /api/reviews` - create new review 
-* `PATCH /api/reviews/:note_id` - edit review 
-* `DELETE /api/reviews/:note_id` - delete review 
-
+**Question: **
+1. Can we nest under 2 wildcards as shown above for messages
+2. How do I differentiate user vs therapist paths? 
+3. How do I nest notes which belong to a chatroom and only therapist can see 
