@@ -4,13 +4,13 @@ Halcyon, a Talkspace clone, is a mental health and wellness application that rem
 **1.Hosting on Heroku**
 Complete by: 10/1/2019 (.5 day) 
 
-**2. Authentication **
+**2. Authentication**
 Complete by: 10/3/2019 (2 days) 
 * Account creation for patients (login, logout, signup)  
 * Account creation for therapists (Database will be seeded with set therapists)
 * Demo login for patients and therapists 
 
-**3. Matching patients with therapists **
+**3. Matching patients with therapists**
 Complete by 10/5/2019 (2 days) 
 * When a patient signs up, they are asked a series of questions about their preferences in a chat room like format
 * Patients receive a list of three therapist matchings showing the therapist profile picture and bio.
