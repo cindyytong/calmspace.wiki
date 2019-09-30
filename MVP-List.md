@@ -23,11 +23,11 @@ Complete by: (10/7/2019 2 days)
 * Therapist can access multiple chatrooms for their patients. 
 
 **5. Therapist can write notes on sessions (custom, need to design UI)**
-Complete by: (10/9/2019 1 day)
+Complete by: (10/9/2019 2 day)
 * Therapist can store notes in a file linked to each of their chatrooms
 * Notes have rich text editing enabled 
 
-**7. Production README**
+**6. Production README**
 Complete by: (10/10/2019 0.5 day) 
 
 ### Bonus Features
