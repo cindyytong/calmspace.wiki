@@ -1,6 +1,6 @@
 (*) represents associations
 
-### patients
+### users
 | column name     | data type | details                                    |  
 |-----------------|-----------|--------------------------------------------|
 | id              | integer   | not null, primary key                      | 
@@ -9,9 +9,7 @@
 | nickname        | string    | not null, minimum 6 chars, unique, indexed | 
 | over_age_13     | boolean   | not null                                   | 
 | session_token   | string    | not null, indexed, unique                  |   
-| gender_pref     | string    | from specific list: [m, f, none]            |
-| topics**     | array    | polymorphic association                                                 |    
-| therapist_matches* | array    | length 3        |   
+| gender_pref     | string    | from specific list: [m, f, none]            | 
 | current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
 | chat_room              | integer   | foreign key                     | 
 | created_at      | datetime  | not null                                   |  
@@ -91,6 +89,19 @@ associations:
 | updated_at   | datetime  | not null                        | 
 
 
+
+### `Notes`
+* `GET /api/notes` - return all notes 
+* `GET /api/notes/:note_id` - get a note by id 
+* `GET /api/notes/:therapist_id - get notes for a therapist
+* `POST /api/notes` - create new note
+* `PATCH /api/notes/:note_id` - edit note 
+* `DELETE /api/notes/:note_id` - delete note
+
+# Joins Tables 
+
+### ```therapist-matches```
+
 ### topic
 | column name  | data type | details  |
 |--------------|-----------|----------|
@@ -107,19 +118,5 @@ associations:
 associations: 
 * has many patients 
 * has many therapists 
-
-### reviews
-| column name  | data type | details  |  
-|--------------|-----------|----------|
-| id           | integer   | not null | 
-| therapist_id     | integer  | not null, foreign key|
-| patient_id     | integer  | not null, foreign key|  
-| score    | integer  | not null|
-| body     | text  | | 
-| created_at   | datetime  | not null |
-| updated_at   | datetime  | not null |
-
-* index on patient_id
-* index on therapist_id
 
  
