@@ -14,3 +14,6 @@ Open Questions:
 4. Talkspace is using modals for the therapist profiles and the reviews where the url is not changing, should I copy this? How will this impact front end endpoints? 
 5. Can I have 2 wildcards in url i.e. see messages above 
 6. Should reviews be a polymorphic association since they belong to patients and therapists?  
+7. Can we nest under 2 wildcards as shown above for messages
+8. How do I differentiate user vs therapist paths? 
+9. How do I nest notes which belong to a chatroom and only therapist can see 
