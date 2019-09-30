@@ -1,54 +1,48 @@
 (*) represents associations
 
-### users
+### ```users``` (patients) 
 | column name     | data type | details                                    |  
 |-----------------|-----------|--------------------------------------------|
-| id              | integer   | not null, primary key                      | 
-| email           | string    | not null, indexed, unique                  |
-| password_digest | string    | not null, indexed, unique                  |
-| nickname        | string    | not null, minimum 6 chars, unique, indexed | 
-| over_age_13     | boolean   | not null                                   | 
-| session_token   | string    | not null, indexed, unique                  |   
+| id              | integer   | null: false, primary key                      | 
+| email           | string    | null: false, indexed, unique                  |
+| password_digest | string    | null: false, indexed, unique                  |
+| nickname        | string    | null: false, minimum 6 chars, unique, indexed | 
+| over_age_13     | boolean   | null: false                                   | 
+| session_token   | string    | null: false, indexed, unique                  |   
 | gender_pref     | string    | from specific list: [m, f, none]            | 
-| current_therapist* | integer    | indexed, foreign key, must be in therapist matches         |
-| chat_room              | integer   | foreign key                     | 
+| current_therapist_id | integer    | foreign key, must exist in therapist matches      |
+| chat_room_id              | integer   | foreign key, must exist if current_therapist selected                     | 
 | created_at      | datetime  | not null                                   |  
 | updated_at      | datetime  | not null                                   |  
 
-index patients on:
+index users on:
 * email
 * nickname
 * session_token
 * password_digest 
 
 associations:
-* has many therapist matches (3 matches)
 * belongs to current_therapist
 * has a chat_room 
-* has many sent_messages through a chat_room
-* has many received_messages through a chat_room
 
+* Will not save therapist matches to database although they will be shown to the user  
 
-
-### therapists (seeded manually)
+### ```therapists``` 
 | column name     | data type | details                                                            |
 |-----------------|-----------|--------------------------------------------------------------------|
-| id              | integer   | not null, primary key                                              |
-| email           | string    | not null, indexed, unique                                          |
-| password_digest | string    | not null, indexed, unique                                          | 
-| first_name      | string    | not null, minimum length 2                                         | 
-| last_name       | string    | not null, minimum length 2, unique combo of first name & last name |
-| bio             | text      | not null, minimum 20 characters                                    |  
+| id              | integer   | null: false, primary key                                              |
+| email           | string    | null: false, indexed, unique                                          |
+| password_digest | string    | null: false, indexed, unique                                          | 
+| first_name      | string    | null: falsel, minimum length 2                                         | 
+| last_name       | string    | null: false, minimum length 2, unique combo of first name & last name |
+| bio             | text      | null: false, minimum 20 characters                                    |  
 | degree          | string    |                                                                    |
-| gender          | string    | not null, from specific list                                       |  
-| img_url          | string    |                                    |
-| topics**     | array    | not null, at least 3, polymorphic association                                                |  
-| patient_matches*     | array   | array of foreign keys, default []                                                | 
-| current_patients*     | array    | array of foreign keys that must exist in patient_matches, default []                                                |
-| chat_rooms             | array   | array of foreign keys                    | 
-| session_token   | string    | not null, indexed, unique                                          |  
-| created_at      | datetime  | not null                                                           | 
-| updated_at      | datetime  | not null                                                           |  
+| gender          | string    | null: false, from specific list                                       |  
+| img_url          | string    | provide default image placeholder                                   |
+
+| session_token   | string    | null: false, not null, indexed, unique                                          |  
+| created_at      | datetime  | null: false                                                           | 
+| updated_at      | datetime  | null: false                                                           |  
 
 Index therapists on:
 * combo of first name & last name
@@ -58,65 +52,76 @@ Index therapists on:
 * session_token 
 
 associations:
-* has many patient_matches
-* has many current patients 
-* has many chat_rooms (this number should match number of current patients)  
-* has many sent_messages through chat_rooms
-* has many received_messages through chat_rooms
+* has many user_matches
+* has many current_users 
+* has many chat_rooms (this number should match number of current_users)  
 
-### chat_rooms 
+### ```messages```
+| column name  | data type | details                         | 
+|--------------|-----------|---------------------------------|
+| id           | integer   | null: false, primary key           |
+| body         | string    | null: false, minimum length 1      |
+| chat_room_id | integer   | null: false, foreign key  | 
+| sender_id    | integer   | null: false, foreign key  |
+| created_at   | datetime  | null: false                        | 
+| updated_at   | datetime  | null: false                        | 
+
+### ```topics```
+| column name  | data type | details  |
+|--------------|-----------|----------|
+| id           | integer   | null: false | 
+| title       | string  | null: false, unique| 
+| created_at   | datetime  | not null |  
+| updated_at   | datetime  | not null |   
+
+* Index on title 
+
+### ```notes```
+| column name  | data type | details  |  
+|--------------|-----------|----------|
+| id           | integer   | null: false, primary key | 
+| chat_room_id     | integer  | null: false, foreign key|
+| therapist_id     | integer  | null: false, foreign key|  
+| body     | text  | | 
+| created_at   | datetime  | not null |
+| updated_at   | datetime  | not null |
+
+# Joins Tables 
+
+### ```chat_rooms``` 
 | column name  | data type | details  | 
 |--------------|-----------|----------|
 | id           | integer   | not null | 
-| patient_id   | integer   | not null, foreign key |
+| user_id   | integer   | not null, foreign key |
 | therapist_id | integer   | not null, foreign key |  
-| message_ids | array   | foreign keys | 
 | note_id | integer   | foreign keys | 
 | created_at   | datetime  | not null | 
 | updated_at   | datetime  | not null |
 
 * note_id belongs to a therapist
- 
-### messages
-| column name  | data type | details                         | 
-|--------------|-----------|---------------------------------|
-| id           | integer   | not null, primary key           |
-| body         | string    | not null, minimum length 1      |
-| chat_room_id | integer   | not null, foreign key  | 
-| sender_id    | integer   | not null, foreign key  |
-| receiver_id    | integer   | not null, foreign key  |
-| created_at   | datetime  | not null                        | 
-| updated_at   | datetime  | not null                        | 
 
-
-
-### `Notes`
-* `GET /api/notes` - return all notes 
-* `GET /api/notes/:note_id` - get a note by id 
-* `GET /api/notes/:therapist_id - get notes for a therapist
-* `POST /api/notes` - create new note
-* `PATCH /api/notes/:note_id` - edit note 
-* `DELETE /api/notes/:note_id` - delete note
-
-# Joins Tables 
-
-### ```therapist-matches```
-
-### topic
+### ```matches```
 | column name  | data type | details  |
 |--------------|-----------|----------|
-| id           | integer   | not null | 
-| topic       | string  | not null| 
-| userable_id       | integer  |indexed | 
-| userable_type       | string  | patient/ therapist| 
+| id           | integer   | primary key, null:false | 
+| user_id       | integer  |null: false, add_index | 
+| therapist_id       | integer  |null: false, add_index | 
 | created_at   | datetime  | not null |  
 | updated_at   | datetime  | not null |   
 
-* userable_id is the id of the patient or therapist 
-* topic belongs to a patient and a therapist to create a match
+### ```topic_joins``` Polymorphic Association 
+| column name  | data type | details  |
+|--------------|-----------|----------|
+| id           | integer   | null: false | 
+| topic_id       | integer  | null: false, foreign key | 
+| userable_id       | integer  |null: false, foreign key | 
+| userable_type       | string  | user/ therapist| 
+| created_at   | datetime  | not null |  
+| updated_at   | datetime  | not null |   
 
-associations: 
-* has many patients 
-* has many therapists 
+* index on topic_id and userable_id 
 
- 
+**Open Questions:**
+* where do I store matches? 
+* should notes be a joins table?
+* clarify polymorphic associations and joins tables 
