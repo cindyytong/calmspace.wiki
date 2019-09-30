@@ -5,7 +5,7 @@ Halcyon:
 * [MVP List](https://github.com/cindyytong/halcyon/wiki/MVP-List)
 * [Schema](https://github.com/cindyytong/halcyon/wiki/Schema)
 * [Sample State](https://github.com/cindyytong/halcyon/wiki/Sample-State)
-
+* [Routes] (https://github.com/cindyytong/halcyon/wiki/Routes)
 
 Open Questions:
 1. Get tutorial on web hooks 
