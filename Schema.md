@@ -6,7 +6,7 @@
 | id              | integer   | null: false, primary key                      | 
 | email           | string    | null: false, indexed, unique                  |
 | password_digest | string    | null: false, indexed, unique                  |
-| nickname        | string    | null: false, minimum 6 chars, unique, indexed | 
+| username        | string    | null: false, minimum 6 chars, unique, indexed | 
 | over_age_13     | boolean   | null: false                                   | 
 | session_token   | string    | null: false, indexed, unique                  |   
 | gender_pref     | string    | from specific list: [m, f, none]            | 
@@ -17,7 +17,7 @@
 
 index users on:
 * email
-* nickname
+* username
 * session_token
 * password_digest 
 
