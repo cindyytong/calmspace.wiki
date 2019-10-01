@@ -9,7 +9,7 @@
 | username        | string    | null: false, minimum 6 chars, unique, indexed | 
 | over_age_13     | boolean   | null: false                                   | 
 | session_token   | string    | null: false, indexed, unique                  |   
-| gender_pref     | string    | from specific list: [m, f, none]            | 
+| gender_pref     | string    | from specific list: [m, f, none], default: none            | 
 | current_therapist_id | integer    | foreign key, must exist in therapist matches      |
 | chat_room_id              | integer   | foreign key, must exist if current_therapist selected                     | 
 | created_at      | datetime  | not null                                   |  
