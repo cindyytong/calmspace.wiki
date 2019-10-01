@@ -3,7 +3,7 @@
     patients: {
       2000: {
         id: 2000,
-        nickname: 'ilovenyc',
+        username: 'ilovenyc',
         over_age_13: true, 
         state: 'NY',
         topic_ids: [1, 2, 3]
@@ -13,7 +13,7 @@
       },
       2001: {
         id: 2001,
-        nickname: 'betterthoughts',
+        username: 'betterthoughts',
         over_age_13: true, 
         state: 'NY',
         topic_ids: [ 4, 5]
