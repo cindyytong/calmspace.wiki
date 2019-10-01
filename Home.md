@@ -1,6 +1,6 @@
-# Halcyon Design Documents
+# Calmspace Design Documents
 
-Halcyon: 
+Calmspace: 
 * Inspiration Site: [Talkspace](https://www.talkspace.com/)
 * [MVP List](https://github.com/cindyytong/halcyon/wiki/MVP-List)
 * [Schema](https://github.com/cindyytong/halcyon/wiki/Schema)
