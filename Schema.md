@@ -88,11 +88,11 @@ associations:
 
 # Joins Tables 
 
-### ```chat_rooms``` 
+### ```chat_rooms``` for therapists
 | column name  | data type | details  | 
 |--------------|-----------|----------|
 | id           | integer   | not null | 
-| user_id   | integer   | not null, foreign key |
+| user_id * is this needed?    | integer   | not null, foreign key |
 | therapist_id | integer   | not null, foreign key |  
 | note_id | integer   | foreign keys | 
 | created_at   | datetime  | not null | 
