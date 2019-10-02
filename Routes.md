@@ -16,17 +16,17 @@ The following routes, defined in `App`, will render in `MainView`:
 * `/users/signup`
    * `SignupForm` 
    
-* `/chatrooms` i.e. /chatrooms/:chatroom_id
+* `/users/chatrooms/:chatroom_id` and `/therapists/chatrooms/:chatroom_id`
    * `ChatDashboard` (logged in - redirects) 
    * `ChatList` which has `ChatItem` (for therapists only) 
    * `TherapistProfile` which has `ReviewForm` (for patient only)
    * `MessageWindow` has `MessageItem` and `MessageInput`
 
-* `users/preferences` (users only) 
+* `/users/preferences` (users only) 
      * `Question`
      * `Answer`
 
-* `users/matches` (users only) 
+* `/users/matches` (users only) 
      * `MatchList`
 
 * `/therapists/:therapist_id`
