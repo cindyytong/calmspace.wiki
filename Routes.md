@@ -10,27 +10,29 @@ The following routes, defined in `App`, will render in `MainView`:
    * `Splash` (logged out)
    * redirect to `/chatroom` when logged in as therapist or user
 
-* `/login` (same login for therapist and user) 
+* `/users/login` and `/therapists/login`
    * `LoginForm`
 
-* `/signup`
+* `/users/signup`
    * `SignupForm` 
    
-* `/chatroom`
+* `/chatrooms` i.e. /chatrooms/:chatroom_id
    * `ChatDashboard` (logged in - redirects) 
    * `ChatList` which has `ChatItem` (for therapists only) 
    * `TherapistProfile` which has `ReviewForm` (for patient only)
    * `MessageWindow` has `MessageItem` and `MessageInput`
 
-* `/preferences` (users only) 
+* `users/preferences` (users only) 
      * `Question`
      * `Answer`
 
-* `/matches` (users only) 
+* `users/matches` (users only) 
      * `MatchList`
+
+* `/therapists/:therapist_id`
      * `TherapistProfile`
 
-* `/notes` (therapists only) All chatrooms are tied to a note even if the note is empty 
+* `/therapists/notes` (therapists only) All chatrooms are tied to a note even if the note is empty 
      * `Note` 
 
 # API Endpoints
