@@ -109,7 +109,7 @@ associations:
 | created_at   | datetime  | not null |  
 | updated_at   | datetime  | not null |   
 
-### ```topic_joins``` Polymorphic Association 
+### ```topic_interests``` Polymorphic Association 
 | column name  | data type | details  |
 |--------------|-----------|----------|
 | id           | integer   | null: false | 
