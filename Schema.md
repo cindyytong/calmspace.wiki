@@ -33,7 +33,7 @@ associations:
 | id              | integer   | null: false, primary key                                              |
 | email           | string    | null: false, indexed, unique                                          |
 | password_digest | string    | null: false, indexed, unique                                          | 
-| first_name      | string    | null: falsel, minimum length 2                                         | 
+| first_name      | string    | null: false, minimum length 2                                         | 
 | last_name       | string    | null: false, minimum length 2, unique combo of first name & last name |
 | bio             | text      | null: false, minimum 20 characters                                    |  
 | degree          | string    |                                                                    |
