@@ -32,7 +32,6 @@ index users on:
 | degree          | string    |                                                                    |
 | gender          | string    | null: false, from specific list                                       |  
 | img_url          | string    | provide default image placeholder                                   |
-
 | session_token   | string    | null: false, not null, indexed, unique                                          |  
 | created_at      | datetime  | null: false                                                           | 
 | updated_at      | datetime  | null: false                                                           |  
