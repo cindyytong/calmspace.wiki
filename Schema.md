@@ -60,13 +60,14 @@ associations:
 
 * note_id belongs to a therapist
 
-### ```messages```
+### ```messages``` Polymorphic Association
 | column name  | data type | details                         | 
 |--------------|-----------|---------------------------------|
 | id           | integer   | null: false, primary key           |
 | body         | string    | null: false, minimum length 1      |
 | chat_room_id | integer   | null: false, foreign key  | 
-| sender_id    | integer   | null: false, foreign key  |
+| messageable_id    | integer   | null: false, foreign key  |
+| messageable_type    | string   | null: false, user/ therapist  |
 | created_at   | datetime  | null: false                        | 
 | updated_at   | datetime  | null: false                        | 
 
