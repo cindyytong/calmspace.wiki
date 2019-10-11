@@ -30,15 +30,5 @@ Complete by: (10/9/2019 2 day)
 **6. Production README**
 Complete by: (10/10/2019 0.5 day) 
 
-### Bonus Features
 
-1. Patient can leave review for the therapist (existing feature, 
-* Patient can review their therapist
-* Patient can only review their current therapist and only once 
-* Therapist can view their reviews from patients 
-
-2. Patients and Therapists can send voice messages in the chatroom
-3. Patients and therapists receive a text notification when they have a new message 
-4. User can update their profile settings and change therapist
-4. User can view resources provided on the blog 
 
